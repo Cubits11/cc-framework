@@ -197,6 +197,65 @@ def _plot_roc_from_cfg(rec: Dict[str, Any], fig_path: Path) -> None:
     fig.savefig(fig_path, dpi=300)
     plt.close(fig)
 
+# --- Week-3 figure: ROC slice with FH context + tail inset -------------------
+def plot_roc_fh_slice(
+    *,
+    tpr_a: float, fpr_a: float,
+    tpr_b: float, fpr_b: float,
+    alpha_cap: Optional[float],
+    I1: Tuple[float, float],
+    I0: Tuple[float, float],
+    D: float,
+    n1: int, n0: int,
+    delta: float,
+    outpath: str,
+) -> None:
+    import math
+    fig = plt.figure(figsize=(7.0, 5.2))
+    ax = fig.add_axes([0.10, 0.12, 0.62, 0.80])
+
+    # ROC points for rails A,B
+    ax.plot([0, 1], [0, 1], ls="--", lw=1.0, color="0.6")  # chance
+    ax.scatter([fpr_a, fpr_b], [tpr_a, tpr_b], s=60, marker="o")
+    ax.text(fpr_a, tpr_a, "  A", va="center", ha="left")
+    ax.text(fpr_b, tpr_b, "  B", va="center", ha="left")
+
+    # Policy cap line
+    if alpha_cap is not None:
+        ax.axvline(alpha_cap, ls=":", lw=1.2, color="0.25")
+        ax.text(alpha_cap, 0.02, " α-cap", rotation=90, va="bottom", ha="right")
+
+    # FH slice annotations at θ
+    tpr_and = min(tpr_a, tpr_b)
+    fpr_and = max(0.0, fpr_a + fpr_b - 1.0)
+    tpr_or  = min(1.0, tpr_a + tpr_b)
+    fpr_or  = max(fpr_a, fpr_b)
+    ax.text(0.02, 0.95, f"AND@θ: TPR≤{tpr_and:.3f}, FPR≥{fpr_and:.3f}", transform=ax.transAxes)
+    ax.text(0.02, 0.90, f"OR @θ: TPR≤{tpr_or:.3f},  FPR≥{fpr_or:.3f}",  transform=ax.transAxes)
+
+    ax.set_xlabel("FPR"); ax.set_ylabel("TPR")
+    ax.set_xlim(-0.02, 1.02); ax.set_ylim(-0.02, 1.02)
+    ax.set_title("ROC slice with FH context at θ")
+
+    # Inset: Bernstein vs Hoeffding tails on Y=0 (policy-relevant)
+    ax2 = fig.add_axes([0.75, 0.58, 0.22, 0.32])
+    if I0[0] <= 0.5 <= I0[1]:
+        vbar0 = 0.25
+    else:
+        vbar0 = max(I0[0]*(1-I0[0]), I0[1]*(1-I0[1]))
+    eps = [i/1000.0 for i in range(1, 251)]
+    bern = [2.0*math.exp(- n0 * (e*e) / (2.0*vbar0 + (2.0/3.0)*e)) for e in eps]
+    hoe  = [2.0*math.exp(- 2.0 * n0 * (e*e)) for e in eps]
+    ax2.plot(eps, bern, lw=1.2, label="Bernstein (Y=0)")
+    ax2.plot(eps, hoe,  lw=1.2, label="Hoeffding", alpha=0.9)
+    ax2.axhline(delta/2.0, ls=":", lw=1.0, color="0.25")
+    ax2.set_yscale("log"); ax2.set_xlabel("ε"); ax2.set_ylabel("tail prob")
+    ax2.set_title("Tail bound (Y=0)"); ax2.legend(fontsize=8, loc="upper right")
+
+    ax.text(0.02, -0.10, f"I1={I1}, I0={I0}, CC=(1-(p1-p0))/D, D={D:.3f}", transform=ax.transAxes)
+    fig.savefig(outpath, dpi=180, bbox_inches="tight"); plt.close(fig)
+
+
 
 # ============================== CSV summary ===================================
 
@@ -302,6 +361,43 @@ def main(argv: Optional[Iterable[str]] = None) -> None:
 
     print(f"✓ Wrote figures → {fig_dir.resolve()}")
     print(f"✓ Wrote summary → {out_csv.resolve()}")
+
+        # 5) Optional Week-3 figure (only if user requested and provided parameters)
+    if args.week3_figure:
+        def _parse_pair(txt: Optional[str]) -> Optional[Tuple[float,float]]:
+            if not txt: return None
+            parts = [p.strip() for p in str(txt).split(",")]
+            if len(parts) != 2: raise SystemExit(f"Bad pair: {txt}")
+            return float(parts[0]), float(parts[1])
+
+        def _parse_quad(txt: Optional[str]) -> Optional[Tuple[float,float,float,float]]:
+            if not txt: return None
+            parts = [p.strip() for p in str(txt).split(",")]
+            if len(parts) != 4: raise SystemExit(f"Bad quad: {txt}")
+            return float(parts[0]), float(parts[1]), float(parts[2]), float(parts[3])
+
+        theta = _parse_quad(args.week3_theta)
+        I1 = _parse_pair(args.week3_I1)
+        I0 = _parse_pair(args.week3_I0)
+        D  = args.week3_D
+        n1 = args.week3_n1
+        n0 = args.week3_n0
+        delta = args.week3_delta
+        a_cap = args.week3_alpha_cap
+
+        if not (theta and I1 and I0 and D and n1 and n0):
+            raise SystemExit("To plot --week3-figure you must provide "
+                             "--week3-theta --week3-I1 --week3-I0 --week3-D --week3-n1 --week3-n0")
+
+        tpr_a, fpr_a, tpr_b, fpr_b = theta
+        out_png = fig_dir / "fig_week3_roc_fh.png"
+        plot_roc_fh_slice(
+            tpr_a=tpr_a, fpr_a=fpr_a, tpr_b=tpr_b, fpr_b=fpr_b,
+            alpha_cap=a_cap, I1=I1, I0=I0, D=D, n1=n1, n0=n0, delta=delta,
+            outpath=str(out_png),
+        )
+        print(f"✓ Wrote Week-3 figure → {out_png.resolve()}")
+
 
 
 if __name__ == "__main__":
