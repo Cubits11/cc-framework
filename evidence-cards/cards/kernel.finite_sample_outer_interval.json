@@ -7,10 +7,10 @@
       "sha256": "a7228c069ed5cc20677f9b06fadf81112fc9f604e310cbe6fd080b522c9709c0"
     },
     {
-      "bytes": 10127,
+      "bytes": 10711,
       "missing": false,
       "path": "docs/theory/theorem_ledger.md",
-      "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+      "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
     },
     {
       "bytes": 20804,
@@ -19,10 +19,10 @@
       "sha256": "aaef21b3d037a4e23cd067bdf2585227899feefe05634d9b7cd07a03223295f6"
     },
     {
-      "bytes": 33874,
+      "bytes": 35345,
       "missing": false,
       "path": "src/cc/kernel/sensitivity.py",
-      "sha256": "6ff24bf54969a046c774c8b3ab251de31fbb4c0d505db88a9b4b283aea562422"
+      "sha256": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe"
     }
   ],
   "assumptions": [
@@ -58,6 +58,6 @@
   "result_detail": null,
   "retraction_reason": null,
   "schema_version": "cc.evidence_card.v1",
-  "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+  "source_revision": "362be579f53f283042b291d483ec766a42a66454",
   "supersedes": null
 }

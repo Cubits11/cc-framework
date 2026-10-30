@@ -10,22 +10,22 @@
           "sha256": "dd2746ac07321e8b77fc3e5c8c37311811c779fdeaa64dd1c0b23ee9474595b7"
         },
         {
-          "bytes": 10127,
+          "bytes": 10711,
           "missing": false,
           "path": "docs/theory/theorem_ledger.md",
-          "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+          "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
         },
         {
-          "bytes": 21621,
+          "bytes": 21231,
           "missing": false,
           "path": "src/cc/kernel/frechet_classes.py",
-          "sha256": "60109fb97bc22bc732b1aa7fe660b5e4c4d03c5d1f2e13e4b2e54b1e032d1c58"
+          "sha256": "67deff1333c0e9c905ac6ddb0776a012b2b26ffb2d3c456fb574f973ae470d0c"
         },
         {
-          "bytes": 33874,
+          "bytes": 35345,
           "missing": false,
           "path": "src/cc/kernel/sensitivity.py",
-          "sha256": "6ff24bf54969a046c774c8b3ab251de31fbb4c0d505db88a9b4b283aea562422"
+          "sha256": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe"
         }
       ],
       "assumptions": [
@@ -61,28 +61,28 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
       "artifacts": [
         {
-          "bytes": 10127,
+          "bytes": 10711,
           "missing": false,
           "path": "docs/theory/theorem_ledger.md",
-          "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+          "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
         },
         {
-          "bytes": 33874,
+          "bytes": 35345,
           "missing": false,
           "path": "src/cc/kernel/sensitivity.py",
-          "sha256": "6ff24bf54969a046c774c8b3ab251de31fbb4c0d505db88a9b4b283aea562422"
+          "sha256": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe"
         },
         {
-          "bytes": 7346,
+          "bytes": 8376,
           "missing": false,
           "path": "docs/api.md",
-          "sha256": "34db452fa048483afc06caaf7806703b53ea984e6625d681a31b35db11d71c33"
+          "sha256": "fec7a2812c405eb7a610d66ba36fc9575ba335623169245bf8cfb884ff8f1a17"
         }
       ],
       "assumptions": [
@@ -118,7 +118,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
@@ -130,10 +130,10 @@
           "sha256": "a7228c069ed5cc20677f9b06fadf81112fc9f604e310cbe6fd080b522c9709c0"
         },
         {
-          "bytes": 10127,
+          "bytes": 10711,
           "missing": false,
           "path": "docs/theory/theorem_ledger.md",
-          "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+          "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
         },
         {
           "bytes": 20804,
@@ -142,10 +142,10 @@
           "sha256": "aaef21b3d037a4e23cd067bdf2585227899feefe05634d9b7cd07a03223295f6"
         },
         {
-          "bytes": 33874,
+          "bytes": 35345,
           "missing": false,
           "path": "src/cc/kernel/sensitivity.py",
-          "sha256": "6ff24bf54969a046c774c8b3ab251de31fbb4c0d505db88a9b4b283aea562422"
+          "sha256": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe"
         }
       ],
       "assumptions": [
@@ -181,16 +181,16 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
       "artifacts": [
         {
-          "bytes": 10127,
+          "bytes": 10711,
           "missing": false,
           "path": "docs/theory/theorem_ledger.md",
-          "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+          "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
         },
         {
           "bytes": 8366,
@@ -258,7 +258,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
@@ -276,10 +276,10 @@
           "sha256": "5a6ac30c8a81ba1a08e46a52251c55cb0f0936a236b07b3bf9c8a273cc91f776"
         },
         {
-          "bytes": 10127,
+          "bytes": 10711,
           "missing": false,
           "path": "docs/theory/theorem_ledger.md",
-          "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+          "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
         },
         {
           "bytes": 4687,
@@ -330,7 +330,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
@@ -348,10 +348,10 @@
           "sha256": "5a6ac30c8a81ba1a08e46a52251c55cb0f0936a236b07b3bf9c8a273cc91f776"
         },
         {
-          "bytes": 7346,
+          "bytes": 8376,
           "missing": false,
           "path": "docs/api.md",
-          "sha256": "34db452fa048483afc06caaf7806703b53ea984e6625d681a31b35db11d71c33"
+          "sha256": "fec7a2812c405eb7a610d66ba36fc9575ba335623169245bf8cfb884ff8f1a17"
         },
         {
           "bytes": 8198,
@@ -398,7 +398,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
@@ -466,7 +466,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     },
     {
@@ -513,7 +513,7 @@
       "result_detail": null,
       "retraction_reason": null,
       "schema_version": "cc.evidence_card.v1",
-      "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+      "source_revision": "362be579f53f283042b291d483ec766a42a66454",
       "supersedes": null
     }
   ],
@@ -565,5 +565,5 @@
     "A card with verdict 'not-run' has no result. It must not be displayed as passing, pending, or healthy."
   ],
   "schema_version": "cc.site_evidence_manifest.v1",
-  "source_revision": "3313128a762cea879a7eaae448e02fb201a26787"
+  "source_revision": "362be579f53f283042b291d483ec766a42a66454"
 }

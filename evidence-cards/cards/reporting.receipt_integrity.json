@@ -1,10 +1,10 @@
 {
   "artifacts": [
     {
-      "bytes": 10127,
+      "bytes": 10711,
       "missing": false,
       "path": "docs/theory/theorem_ledger.md",
-      "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+      "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
     },
     {
       "bytes": 8366,
@@ -72,6 +72,6 @@
   "result_detail": null,
   "retraction_reason": null,
   "schema_version": "cc.evidence_card.v1",
-  "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+  "source_revision": "362be579f53f283042b291d483ec766a42a66454",
   "supersedes": null
 }

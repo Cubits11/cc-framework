@@ -7,22 +7,22 @@
       "sha256": "dd2746ac07321e8b77fc3e5c8c37311811c779fdeaa64dd1c0b23ee9474595b7"
     },
     {
-      "bytes": 10127,
+      "bytes": 10711,
       "missing": false,
       "path": "docs/theory/theorem_ledger.md",
-      "sha256": "a8ed8bb949c97ad2a157654e7121f0d8150ce65f876a94ef6577b8b185a3ae20"
+      "sha256": "87f279f57fee82b674877c586c4d0632f65c072a6f907d1a7d6e62f5e0afcc91"
     },
     {
-      "bytes": 21621,
+      "bytes": 21231,
       "missing": false,
       "path": "src/cc/kernel/frechet_classes.py",
-      "sha256": "60109fb97bc22bc732b1aa7fe660b5e4c4d03c5d1f2e13e4b2e54b1e032d1c58"
+      "sha256": "67deff1333c0e9c905ac6ddb0776a012b2b26ffb2d3c456fb574f973ae470d0c"
     },
     {
-      "bytes": 33874,
+      "bytes": 35345,
       "missing": false,
       "path": "src/cc/kernel/sensitivity.py",
-      "sha256": "6ff24bf54969a046c774c8b3ab251de31fbb4c0d505db88a9b4b283aea562422"
+      "sha256": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe"
     }
   ],
   "assumptions": [
@@ -58,6 +58,6 @@
   "result_detail": null,
   "retraction_reason": null,
   "schema_version": "cc.evidence_card.v1",
-  "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+  "source_revision": "362be579f53f283042b291d483ec766a42a66454",
   "supersedes": null
 }

@@ -13,10 +13,10 @@
       "sha256": "5a6ac30c8a81ba1a08e46a52251c55cb0f0936a236b07b3bf9c8a273cc91f776"
     },
     {
-      "bytes": 7346,
+      "bytes": 8376,
       "missing": false,
       "path": "docs/api.md",
-      "sha256": "34db452fa048483afc06caaf7806703b53ea984e6625d681a31b35db11d71c33"
+      "sha256": "fec7a2812c405eb7a610d66ba36fc9575ba335623169245bf8cfb884ff8f1a17"
     },
     {
       "bytes": 8198,
@@ -63,6 +63,6 @@
   "result_detail": null,
   "retraction_reason": null,
   "schema_version": "cc.evidence_card.v1",
-  "source_revision": "3313128a762cea879a7eaae448e02fb201a26787",
+  "source_revision": "362be579f53f283042b291d483ec766a42a66454",
   "supersedes": null
 }
