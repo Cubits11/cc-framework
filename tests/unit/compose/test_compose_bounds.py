@@ -6,7 +6,7 @@ import json
 import math
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
 from cc.compose import (
@@ -21,6 +21,12 @@ PROBS = st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_infinity=
 
 
 def _lp_interval(marginals: dict[str, float], event: str) -> tuple[float, float]:
+    # LP parity is checked in its documented matrix range, which applies to a
+    # value's distance from the nearer face (0 or 1). The closed form keeps its
+    # broader domain; explicit LP refusals have separate tests.
+    assume(
+        all(value in (0.0, 1.0) or min(value, 1.0 - value) > 1e-15 for value in marginals.values())
+    )
     names = tuple(marginals)
     assumptions = AssumptionSet.empty(names)
     for name in names:

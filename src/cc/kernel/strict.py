@@ -56,6 +56,7 @@ from cc.kernel.sample_complexity import (
 )
 from cc.kernel.sensitivity import (
     AssumptionSet,
+    ComputationUnresolvedError,
     IdentificationInfeasibleError,
     IdentificationResult,
     LinearConstraint,
@@ -67,6 +68,7 @@ from cc.kernel.sensitivity import (
 __all__ = [
     "AssumptionSet",
     "BernoulliRateInterval",
+    "ComputationUnresolvedError",
     "ConstraintSourceMetadata",
     "DependenceKind",
     "EventKind",

@@ -1,0 +1,160 @@
+face=False min highs     pre=True  tol=1e-10 ipm=None   min_x=-0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=True  tol=1e-09 ipm=None   min_x=-0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=True  tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=True  tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False min highs     pre=False tol=1e-10 ipm=None   min_x=-0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=False tol=1e-09 ipm=None   min_x=-0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=False tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs     pre=False tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False min highs-ds  pre=True  tol=1e-10 ipm=None   min_x=-0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=True  tol=1e-09 ipm=None   min_x=-0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=True  tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=True  tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False min highs-ds  pre=False tol=1e-10 ipm=None   min_x=-0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=False tol=1e-09 ipm=None   min_x=-0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=False tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False min highs-ds  pre=False tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-10 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-09 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-08 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-07 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=True  tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-10 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-09 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-08 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-07 ipm=None   min_x=-0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False min highs-ipm pre=False tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs     pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=B:2.27e+04 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs     pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=B:2271 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs     pre=True  tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False max highs     pre=True  tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False max highs     pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=B:2.27e+04 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs     pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=B:2271 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs     pre=False tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False max highs     pre=False tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False max highs-ds  pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=B:2.27e+04 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs-ds  pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=B:2271 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs-ds  pre=True  tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False max highs-ds  pre=True  tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False max highs-ds  pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=B:2.27e+04 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs-ds  pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=B:2271 prepatch=violates equality constraints by 1.110e-16/-
+face=False max highs-ds  pre=False tol=1e-08 ipm=None   min_x=-0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=False max highs-ds  pre=False tol=1e-07 ipm=None   min_x=-0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-10 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=True  tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-09 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=True  tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-08 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=True  tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-07 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=True  tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-10 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=False tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-09 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=False tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-08 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/violates equality constraints by 8.274e-19
+face=False max highs-ipm pre=False tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-07 ipm=None   min_x=-8.274e-19 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=False max highs-ipm pre=False tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs     pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs     pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs     pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs     pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs     pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs     pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs     pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs     pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=True  min highs-ds  pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ds  pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ds  pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ds  pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ds  pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=D:744.3 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs-ds  pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=D:74.46 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs-ds  pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=True  min highs-ds  pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=True  tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  min highs-ipm pre=False tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs     pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs     pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs     pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs     pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs     pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=D:1.328 prepatch=violates equality constraints by 1.328e-20/-
+face=True  max highs     pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=D:0.1328 prepatch=valid/valid
+face=True  max highs     pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=True  max highs     pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=True  max highs-ds  pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ds  pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ds  pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ds  pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ds  pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=D:1.328 prepatch=violates equality constraints by 1.328e-20/-
+face=True  max highs-ds  pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=D:0.1328 prepatch=valid/valid
+face=True  max highs-ds  pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=D:7.447 prepatch=violates equality constraints by 7.447e-18/-
+face=True  max highs-ds  pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=D:0.7447 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=True  tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-10 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-10 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-10 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-09 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-09 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-09 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-08 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-08 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-08 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-07 ipm=None   min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-07 ipm=1e-10  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid
+face=True  max highs-ipm pre=False tol=1e-07 ipm=1e-12  min_x= 0.000e+00 worst=simplex:0 prepatch=valid/valid

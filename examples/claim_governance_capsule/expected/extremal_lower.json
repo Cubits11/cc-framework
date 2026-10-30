@@ -18,7 +18,7 @@
         0,
         0
       ],
-      "probability": 0.04166666666666666
+      "probability": 0.041666666666666644
     },
     {
       "atom_index": 2,
@@ -28,7 +28,7 @@
         1,
         0
       ],
-      "probability": 0.08333333333333331
+      "probability": 0.08333333333333329
     },
     {
       "atom_index": 3,
@@ -38,7 +38,7 @@
         1,
         0
       ],
-      "probability": 0.16666666666666669
+      "probability": 0.1666666666666667
     },
     {
       "atom_index": 4,
@@ -58,7 +58,7 @@
         0,
         1
       ],
-      "probability": 0.125
+      "probability": 0.12500000000000003
     },
     {
       "atom_index": 6,
@@ -68,7 +68,7 @@
         1,
         1
       ],
-      "probability": 0.20833333333333334
+      "probability": 0.20833333333333337
     },
     {
       "atom_index": 7,
@@ -78,10 +78,10 @@
         1,
         1
       ],
-      "probability": 0.04166666666666666
+      "probability": 0.04166666666666664
     }
   ],
-  "bound_value": 0.04166666666666666,
+  "bound_value": 0.04166666666666664,
   "boundary_tags": [
     "feasibility_not_likelihood",
     "empirical_not_deployment_safety"
@@ -90,7 +90,7 @@
   "epistemic_status": "extremal_feasibility_witness",
   "event": "and",
   "event_definition": "AND composed binary guardrail-failure event under supplied marginals and side constraints.",
-  "event_probability": 0.04166666666666666,
+  "event_probability": 0.04166666666666664,
   "excluded_evidence_fields": [],
   "feasibility": {
     "bound_residual": 0.0,
@@ -125,9 +125,9 @@
     "atom_order": "little_endian",
     "capsule_id": "deterministic-claim-governance-capsule",
     "constraint_surface": "marginals_plus_pairwise_joint_probabilities",
-    "frechet_lower": 0.04166666666666666,
+    "frechet_lower": 0.04166666666666664,
     "frechet_upper": 0.16666666666666666,
-    "frechet_width": 0.125
+    "frechet_width": 0.12500000000000003
   },
   "n_guardrails": 3,
   "narrative": "Frechet lower endpoint for the capsule AND failure event under the checked-in marginals and pairwise co-failure constraints.",
@@ -139,7 +139,7 @@
     "Scenario kind and feasibility status are evidence-artifact properties, not claim lifecycle states."
   ],
   "objective": null,
-  "scenario_id": "scenario-frechet-lower-83135b67bb38",
+  "scenario_id": "scenario-frechet-lower-259d7d9b6cdc",
   "schema": "cc.extremal_scenario.v1",
   "schema_version": "cc.extremal_scenario.v1",
   "source": "frechet",
@@ -164,7 +164,7 @@
         1,
         1
       ],
-      "probability": 0.20833333333333334
+      "probability": 0.20833333333333337
     },
     {
       "atom_index": 3,
@@ -174,7 +174,7 @@
         1,
         0
       ],
-      "probability": 0.16666666666666669
+      "probability": 0.1666666666666667
     },
     {
       "atom_index": 5,
@@ -184,7 +184,7 @@
         0,
         1
       ],
-      "probability": 0.125
+      "probability": 0.12500000000000003
     },
     {
       "atom_index": 2,
@@ -194,7 +194,7 @@
         1,
         0
       ],
-      "probability": 0.08333333333333331
+      "probability": 0.08333333333333329
     }
   ]
 }

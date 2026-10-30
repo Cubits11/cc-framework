@@ -96,6 +96,7 @@ _MODULE_EXPORTS: dict[str, tuple[str, ...]] = {
     ),
     "cc.kernel.sensitivity": (
         "AssumptionSet",
+        "ComputationUnresolvedError",
         "IdentificationInfeasibleError",
         "IdentificationResult",
         "LinearConstraint",
@@ -139,6 +140,7 @@ __all__ = [
     "CliffCertificate",
     "ClusterATEEstimate",
     "ClusteredTwoWorldData",
+    "ComputationUnresolvedError",
     "ConditionalComposedRiskResult",
     "CopulaCandidateFit",
     "CopulaFitResult",

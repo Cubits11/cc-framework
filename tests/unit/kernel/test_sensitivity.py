@@ -4,7 +4,7 @@ from itertools import combinations
 
 import numpy as np
 import pytest
-from hypothesis import given, settings
+from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
 import cc.kernel as kernel
@@ -30,6 +30,20 @@ from cc.kernel.sensitivity import (
 )
 
 ASSERT_TOL = 1.0e-8
+
+
+def _assume_supported_resolution(assumptions: AssumptionSet) -> None:
+    # The floating-point LP refuses row scales outside HiGHS' matrix range.
+    # Rows are solved in their nearest-face form, so resolution is the RHS
+    # distance to the nearer face (P(E) = 1 - 1e-16 is as unresolvable as
+    # P(E) = 1e-16). Refusals are tested in test_rare_probabilities.py; this
+    # property concerns successful numerical solves.
+    def face_distance(c: LinearConstraint) -> float:
+        low, high = float(np.min(c.coefficients)), float(np.max(c.coefficients))
+        inside = low < high and low <= c.rhs <= high
+        return min(c.rhs - low, high - c.rhs) if inside else abs(c.rhs)
+
+    assume(all(d == 0.0 or d > 1e-15 for d in map(face_distance, assumptions.constraints)))
 
 
 def _exact_marginal_assumptions(
@@ -673,6 +687,7 @@ class TestApiSurface:
     def test_sensitivity_all_exposes_only_the_stable_theorem_api(self) -> None:
         assert set(sensitivity.__all__) == {
             "AssumptionSet",
+            "ComputationUnresolvedError",
             "IdentificationInfeasibleError",
             "IdentificationResult",
             "LinearConstraint",
@@ -699,6 +714,7 @@ class TestPropertyBasedSensitivity:
         guardrails = ("A", "B")
         assumptions = _exact_marginal_assumptions(guardrails, [alpha, beta])
 
+        _assume_supported_resolution(assumptions)
         result = identified_region(LinearQuery.joint(guardrails, "A", "B"), assumptions)
 
         assert result.lower_bound == pytest.approx(max(0.0, alpha + beta - 1.0), abs=ASSERT_TOL)
@@ -717,6 +733,7 @@ class TestPropertyBasedSensitivity:
         tightened = base.with_pairwise_joint_interval("A", "B", joint_lower, joint_upper)
         query = LinearQuery.joint(guardrails, "A", "B")
 
+        _assume_supported_resolution(tightened)
         base_result = identified_region(query, base)
         tightened_result = identified_region(query, tightened)
 
@@ -756,6 +773,7 @@ class TestPropertyBasedSensitivity:
             .with_marginal_interval("B", p_b, p_b)
         )
 
+        _assume_supported_resolution(assumptions)
         result = identified_region(LinearQuery.union(guardrails, guardrails), assumptions)
 
         assert _bad_implication_mass(result.lower_solution, guardrails, "A", "B") == pytest.approx(

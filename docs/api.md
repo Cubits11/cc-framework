@@ -19,6 +19,21 @@ The supported stable kernel symbols are the names exported by
 `independence_regret`, `independent_event_probability`, endpoint witness result
 types, and finite-sample count-to-constraint helpers.
 
+The LP implementations approximate the sharp mathematical optima in floating
+point, subject to the [numerical contract](theory/numerical_contract.md).
+Declared intervals and assumption hashes are not rounded to solver tolerance.
+Unresolvable models are refused; returned endpoints are not certified outward
+rounding or exact-arithmetic proofs. Every returned LP endpoint carries a
+validated probability-law witness. When no solver attempt yields one, the LP
+paths raise `ComputationUnresolvedError`, a `RuntimeError` that asserts neither
+feasibility nor infeasibility. `IdentificationInfeasibleError` and
+`FrechetClassInfeasibleError` mean every solver attempt reported infeasibility.
+They are not exact certificates. A factory-built `LinearQuery` or
+`LinearConstraint` is bound to the label order it was built with. Using it with
+another order raises `ValueError` unless it is re-indexed with `.in_basis(labels)`.
+Objects built from raw coefficient vectors are basis-unverified: nothing can
+check which label order they assume.
+
 `cc.compose` is the stable composition surface for named binary events. It
 takes marginal probabilities keyed by event name and returns a sharp identified
 interval, with the independence baseline, the binding event, the marginal

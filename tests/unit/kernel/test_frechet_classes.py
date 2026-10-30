@@ -8,8 +8,10 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from cc.kernel import _numerics
 from cc.kernel import frechet_classes as fc
 from cc.kernel.frechet_classes import (
+    ComputationUnresolvedError,
     FrechetClassInfeasibleError,
     PairwiseDependence,
     atom_matrix,
@@ -289,7 +291,9 @@ def test_invalid_sample_size() -> None:
         sample_binary_vectors([0.25, 0.25, 0.25, 0.25], -1)
 
 
-def test_defensive_empty_interval_check(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_reversed_validated_endpoints_are_unresolved_not_infeasible(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     def fake_solve(
         objective: np.ndarray,
         a_eq: np.ndarray,
@@ -302,33 +306,40 @@ def test_defensive_empty_interval_check(monkeypatch: pytest.MonkeyPatch) -> None
         return (0.2 if maximize else 0.8), np.full(4, 0.25)
 
     monkeypatch.setattr(fc, "_solve_event_lp", fake_solve)
-    with pytest.raises(FrechetClassInfeasibleError, match="empty interval"):
+    with pytest.raises(ComputationUnresolvedError, match="reversed endpoints"):
         frechet_bounds([0.5, 0.5], return_distributions=True)
 
 
-def test_defensive_lp_residual_check(monkeypatch: pytest.MonkeyPatch) -> None:
-    def fake_linprog(*args: object, **kwargs: object) -> SimpleNamespace:
+def _fake_linprog(x: np.ndarray | None, status: int = 0) -> object:
+    def fake(*args: object, **kwargs: object) -> SimpleNamespace:
         del args, kwargs
-        return SimpleNamespace(success=True, x=np.asarray([1.0, 0.0, 0.0, 0.0]), message="")
+        return SimpleNamespace(status=status, success=status == 0, x=x, message="fake")
 
-    monkeypatch.setattr(fc, "linprog", fake_linprog)
-    with pytest.raises(FrechetClassInfeasibleError, match="violates equality"):
+    return fake
+
+
+@pytest.mark.parametrize(
+    "candidate,reason",
+    [
+        ([1.0, 0.0, 0.0, 0.0], "violates equality"),
+        ([-0.2, 1.2, 0.0, 0.0], "negative atom mass"),
+        ([0.0, 0.0, 0.0, 0.0], "sums to 0.0, not 1"),
+        ([float("nan"), 0.0, 0.0, 0.0], "non-finite"),
+        ([float("inf"), 0.0, 0.0, 0.0], "non-finite"),
+    ],
+)
+def test_malformed_solver_candidate_is_unresolved_not_infeasible(
+    monkeypatch: pytest.MonkeyPatch, candidate: list[float], reason: str
+) -> None:
+    monkeypatch.setattr(_numerics, "linprog", _fake_linprog(np.asarray(candidate)))
+    with pytest.raises(ComputationUnresolvedError, match=reason) as excinfo:
         frechet_bounds([0.5, 0.5], return_distributions=True)
+    assert not isinstance(excinfo.value, FrechetClassInfeasibleError)
 
 
-def test_defensive_lp_negative_and_zero_mass_checks(monkeypatch: pytest.MonkeyPatch) -> None:
-    def fake_negative_linprog(*args: object, **kwargs: object) -> SimpleNamespace:
-        del args, kwargs
-        return SimpleNamespace(success=True, x=np.asarray([-0.2, 1.2, 0.0, 0.0]), message="")
-
-    monkeypatch.setattr(fc, "linprog", fake_negative_linprog)
-    with pytest.raises(FrechetClassInfeasibleError, match="negative"):
-        frechet_bounds([0.5, 0.5], return_distributions=True)
-
-    def fake_zero_linprog(*args: object, **kwargs: object) -> SimpleNamespace:
-        del args, kwargs
-        return SimpleNamespace(success=True, x=np.zeros(4, dtype=float), message="")
-
-    monkeypatch.setattr(fc, "linprog", fake_zero_linprog)
-    with pytest.raises(FrechetClassInfeasibleError, match="zero-mass"):
+def test_unanimous_solver_infeasibility_is_reported_as_solver_backed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(_numerics, "linprog", _fake_linprog(None, status=2))
+    with pytest.raises(FrechetClassInfeasibleError, match="solver-reported"):
         frechet_bounds([0.5, 0.5], return_distributions=True)

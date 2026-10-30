@@ -15,6 +15,7 @@ def test_strict_kernel_imports_and_exports_stable_symbols() -> None:
     required = {
         "AssumptionSet",
         "BernoulliRateInterval",
+        "ComputationUnresolvedError",
         "FiniteSampleIdentificationResult",
         "FrechetBoundResult",
         "FrechetClassInfeasibleError",

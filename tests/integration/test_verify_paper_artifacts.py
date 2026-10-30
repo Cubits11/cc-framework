@@ -3,12 +3,39 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import runpy
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from cc.kernel.strict import AssumptionSet
+
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_paper_assumptions_hash_check_detects_rare_rhs_changes() -> None:
+    verifier = runpy.run_path(str(ROOT / "scripts" / "verify_paper_artifacts.py"))
+    assumptions = AssumptionSet.empty(("A",)).with_marginal_interval("A", 1e-10, 1e-10)
+    payload = {
+        "guardrails": ["A"],
+        "metadata": {},
+        "constraints": [
+            {
+                "name": c.name,
+                "sense": c.sense,
+                "rhs": c.rhs,
+                "coefficients": c.coefficients.tolist(),
+            }
+            for c in assumptions.constraints
+        ],
+    }
+    case = {"case_id": "rare-rhs", "assumptions_hash": assumptions.stable_hash()}
+    verify = verifier["_verify_assumptions_hash"]
+    assert verify(case, ("A",), payload) == []
+    for constraint in payload["constraints"]:
+        constraint["rhs"] = 1e-12
+    assert any("assumptions_hash mismatch" in error for error in verify(case, ("A",), payload))
 
 
 def test_verify_paper_artifacts_accepts_fresh_reproduction(tmp_path: Path) -> None:

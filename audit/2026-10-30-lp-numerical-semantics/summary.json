@@ -1,0 +1,269 @@
+{
+ "sweep_prepatch": {
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "tol": 1e-09,
+  "seeds": 3,
+  "seconds": 309.2,
+  "outcomes": {
+   "VALID": 4791,
+   "INFEASIBLE": 9
+  },
+  "flags": {
+   "ENDPOINT_NOT_DUAL_CERTIFIED": 1
+  }
+ },
+ "sweep_prepatch_nonclean_rows": [
+  {
+   "K": 3,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "exact",
+   "seed": 1,
+   "query": "pred",
+   "outcome": "VALID",
+   "lower": 0.26478589187018914,
+   "upper": 0.6323929457589625,
+   "dual_gaps": [
+    3.522640512620967e-10,
+    0.0
+   ],
+   "flags": [
+    "ENDPOINT_NOT_DUAL_CERTIFIED"
+   ]
+  },
+  {
+   "K": 3,
+   "family": "sparse",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 0,
+   "query": "union",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 1.000e-09."
+  },
+  {
+   "K": 4,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 1,
+   "query": "union",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 3.792e-10."
+  },
+  {
+   "K": 4,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 2,
+   "query": "marg0",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 5.121e-10."
+  },
+  {
+   "K": 4,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "mixed",
+   "seed": 0,
+   "query": "pred",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 6.568e-10."
+  },
+  {
+   "K": 4,
+   "family": "face0",
+   "rarity": 9,
+   "decl": "exact",
+   "seed": 1,
+   "query": "pred",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 6.121e-10."
+  },
+  {
+   "K": 5,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 0,
+   "query": "pred",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 9.925e-10."
+  },
+  {
+   "K": 5,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 1,
+   "query": "inter",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 2.375e-10."
+  },
+  {
+   "K": 5,
+   "family": "face1",
+   "rarity": 11,
+   "decl": "pair",
+   "seed": 2,
+   "query": "pred",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution violates equality constraints by 1.110e-16."
+  },
+  {
+   "K": 5,
+   "family": "sparse",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 0,
+   "query": "pred",
+   "outcome": "INFEASIBLE",
+   "message": "cleaned LP solution atom probabilities sum to 1.0000000019999997, not 1."
+  }
+ ],
+ "sweep_postpatch": {
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "tol": 1e-09,
+  "seeds": 3,
+  "seconds": 310.8,
+  "outcomes": {
+   "VALID": 4798,
+   "UNRESOLVED": 2
+  },
+  "flags": {
+   "ENDPOINT_NOT_DUAL_CERTIFIED": 2
+  }
+ },
+ "sweep_postpatch_nonclean_rows": [
+  {
+   "K": 3,
+   "family": "face1",
+   "rarity": 12,
+   "decl": "exact",
+   "seed": 0,
+   "query": "pred",
+   "outcome": "VALID",
+   "lower": 8.384404281969182e-13,
+   "upper": 8.384404281969182e-13,
+   "dual_gaps": [
+    8.384404281969182e-13,
+    0.0
+   ],
+   "flags": [
+    "ENDPOINT_NOT_DUAL_CERTIFIED"
+   ]
+  },
+  {
+   "K": 3,
+   "family": "sparse",
+   "rarity": 11,
+   "decl": "exact",
+   "seed": 1,
+   "query": "pred",
+   "outcome": "VALID",
+   "lower": 9.999770475539458e-12,
+   "upper": 0.3624165071390031,
+   "dual_gaps": [
+    9.999770475539458e-12,
+    0.0
+   ],
+   "flags": [
+    "ENDPOINT_NOT_DUAL_CERTIFIED"
+   ]
+  },
+  {
+   "K": 5,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 0,
+   "query": "pred",
+   "outcome": "UNRESOLVED",
+   "message": "No solver attempt produced a validated probability witness; feasibility of the declarations is not decided. highs-ds presolve=True tol=1e-09: candidate violates equality row 6 by -2.310e-17 (22.1x its allowance 1.043e-18); highs-ds presolve=False tol=1e-09: candidate violates equality row 6 by -2.310e-17 (22.1x its allowance 1.043e-18); highs-ipm presolve=False tol=1e-09: clipping to [0, 1] breaks"
+  },
+  {
+   "K": 5,
+   "family": "rare",
+   "rarity": 9,
+   "decl": "pair",
+   "seed": 1,
+   "query": "inter",
+   "outcome": "UNRESOLVED",
+   "message": "No solver attempt produced a validated probability witness; feasibility of the declarations is not decided. highs-ds presolve=True tol=1e-09: candidate violates equality row 7 by 5.551e-17 (48.5x its allowance 1.145e-18); highs-ds presolve=False tol=1e-09: candidate violates equality row 7 by 5.551e-17 (48.5x its allowance 1.145e-18); highs-ipm presolve=False tol=1e-09: clipping to [0, 1] breaks t"
+  }
+ ],
+ "exact_vertex_oracle_counts": {
+  "pre": {
+   "exact": 2406,
+   "inward_within_band": 262,
+   "outward_within_band": 310,
+   "outward_beyond_band": 17,
+   "inward_beyond_band": 1,
+   "INFEASIBLE": 2
+  },
+  "post": {
+   "exact": 2462,
+   "inward_within_band": 247,
+   "outward_within_band": 280,
+   "outward_beyond_band": 11
+  }
+ },
+ "kernel_hashes": {
+  "prepatch (cc-numerics-repair worktree)": {
+   "_numerics.py": "8fb39d671a8e6f426dd6bc8a4a9f123ecaa27f302ca19a60f8189142e549640c",
+   "sensitivity.py": "7503e483a0151893716d104c3dcbf83d1424e17564a6c8cb4b71fac3b59e2b00",
+   "frechet_classes.py": "3497491fe2e00b19657856d8e65d760db5634c08231d6d6453a6ca738e42fc25"
+  },
+  "postpatch (this checkout)": {
+   "_numerics.py": "eb3f4fb5a2f7f02fa44fa23a119822df0fd0381ea84c37ff6462f37306e03aaa",
+   "sensitivity.py": "6aa7149f2d5c00b635b81013d42a3b9a6fe649f66b3d3515c7f88fb616892f84",
+   "frechet_classes.py": "88b8c499fae9f826570db9d3a354e798e9f7e2946cbcb8a54257bab70f665a9a"
+  },
+  "second pass (final)": {
+   "_numerics.py": "2d68345f9168a0ae70f9e5cd5a1c4e64564a77861215e8e3ac0fe72ad600b86c",
+   "sensitivity.py": "66b3acf9b01ef016773647d6adcc5faae0adbb616a12ce8fa3a217ae59f1b0fe",
+   "frechet_classes.py": "67deff1333c0e9c905ac6ddb0776a012b2b26ffb2d3c456fb574f973ae470d0c"
+  },
+  "note": "second-pass experiments and sweeps ran before black-only and docstring-only edits to sensitivity.py; behaviour is unchanged (AST differs only in one docstring)"
+ },
+ "sweep_second_pass_final": {
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "tol": 1e-09,
+  "seeds": 3,
+  "seconds": 132.7,
+  "outcomes": {
+   "VALID": 4783,
+   "UNRESOLVED": 17
+  },
+  "flags": {
+   "ENDPOINT_NOT_DUAL_CERTIFIED": 1
+  }
+ },
+ "exact_vertex_oracle_counts_second_pass": {
+  "pre": {
+   "exact": 2406,
+   "inward_within_band": 262,
+   "outward_within_band": 310,
+   "outward_beyond_band": 17,
+   "inward_beyond_band": 1,
+   "INFEASIBLE": 2
+  },
+  "post": {
+   "exact": 2687,
+   "inward_within_band": 138,
+   "outward_within_band": 161,
+   "outward_beyond_band": 4,
+   "UNRESOLVED": 5
+  }
+ }
+}

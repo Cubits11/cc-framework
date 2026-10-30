@@ -34,6 +34,8 @@ attain intermediate values.
 Proof status: proved by finite-dimensional convexity; computationally witnessed.
 
 Implementation witness: `src/cc/kernel/sensitivity.py::identified_region`.
+This is a floating-point approximation to the mathematical endpoints under the
+[numerical contract](numerical_contract.md), not certified outward rounding.
 
 Test witness: `tests/unit/kernel/test_sensitivity.py`.
 
@@ -117,7 +119,11 @@ Implementation witness: `src/cc/kernel/sensitivity.py::IdentificationInfeasibleE
 Test witness: `tests/unit/kernel/test_sensitivity.py`.
 
 Failure mode / non-claim: infeasibility diagnoses internal contradiction in the
-declared constraints, not which upstream measurement caused it.
+declared constraints, not which upstream measurement caused it. The error means
+that every HiGHS attempt reported infeasibility; it is not an exact Farkas
+certificate. Numerical failure on feasible or infeasible declarations raises
+`ComputationUnresolvedError` instead, which claims neither
+([numerical contract](numerical_contract.md)).
 
 ## T5_WITNESS_DISTRIBUTION_VERIFICATION
 
@@ -141,7 +147,9 @@ Implementation witness: `IdentificationResult.lower_solution` and
 Test witness: `tests/unit/kernel/test_sensitivity.py`.
 
 Failure mode / non-claim: numerical witnesses are not proof of empirical
-correctness of the input constraints.
+correctness of the input constraints. Witness validation and endpoint attainment
+are numerical checks under the [numerical contract](numerical_contract.md), not
+exact-arithmetic certificates.
 
 ## T6_FINITE_SAMPLE_OUTER_CONFIDENCE_INTERVAL
 

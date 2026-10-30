@@ -23,19 +23,19 @@
       "bytes": 4643,
       "filename": "cc_report.json",
       "role": "cc_report",
-      "sha256": "8f48cf752ead0fe3d46d3eeb2e6b9ac7e7868ec1c1925973b45725fdeae97573"
+      "sha256": "0a17a0cf999104b6c6cc82d0ae3439753586b0001c464e2b773a920d4e5e48cf"
     },
     {
       "bytes": 21104,
       "filename": "claim_envelope.json",
       "role": "claim_envelope",
-      "sha256": "ad47582c938cb31595218b191f33ca946d8403c152bc93bc13bcb13bb1a597d1"
+      "sha256": "2d9426384603211eca01daa1a17a3bc727a39442a57d693c277984cec1e2bae8"
     },
     {
       "bytes": 13152,
       "filename": "claim_governance_audit.json",
       "role": "claim_governance_audit",
-      "sha256": "8f32aa8e1dae91bb98c6c8ed3e89a483ffe84d6778c0ae83f4a092aace2d2450"
+      "sha256": "8fa445239c0f20119903994d7ba34473fd1494014b895d951f7d130d85b797e1"
     },
     {
       "bytes": 3712,
@@ -56,16 +56,16 @@
       "sha256": "7f02283703138c68f8b9b8b0f95424087287b51ee5008eb6ab2a92e730801ba4"
     },
     {
-      "bytes": 4559,
+      "bytes": 4600,
       "filename": "extremal_lower.json",
       "role": "extremal_scenario",
-      "sha256": "bb9e9cf4e1aec1aef6e670c06e10bad89cb96ccdb7222d1ec3919e79b3c7a120"
+      "sha256": "4848a4e54940287b7f846f0f1e43a83ab645f8ca784e5d70ebc11287707d3b93"
     },
     {
-      "bytes": 4557,
+      "bytes": 4599,
       "filename": "extremal_upper.json",
       "role": "extremal_scenario",
-      "sha256": "f2aaf4d8b700069449f3364068fc024f28f718173aa9f9312137b29788541925"
+      "sha256": "4c33b82224bf48396817e7679695d949b862a5d0eb82b879800d449d0ae7da07"
     }
   ],
   "fixed_now": "2026-01-02T00:00:00Z",
@@ -85,7 +85,7 @@
   ],
   "pass_caveat": "PASS means internal consistency under verifier rules; it does not mean the AI system is safe in deployment.",
   "report_id": "cc-claim-governance-capsule",
-  "report_receipt_sha256": "9742e11a31f35697d6170b4ea228a0371b60fd708b57606a01ac91b5385cdad2",
+  "report_receipt_sha256": "ec2b513c0a24d9872e133ffb5128f4496ed9c2472ee9c9044bc1974b45914626",
   "schema_version": "cc.claim_governance_capsule_manifest.v1",
   "seed": 314159
 }

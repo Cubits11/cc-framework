@@ -118,7 +118,7 @@
     "claim_id": "cc-claim-governance-capsule",
     "created_at": "2026-01-01T00:00:00Z",
     "evaluated_at": "2026-01-02T00:00:00Z",
-    "source_report_hash": "9742e11a31f35697d6170b4ea228a0371b60fd708b57606a01ac91b5385cdad2",
+    "source_report_hash": "ec2b513c0a24d9872e133ffb5128f4496ed9c2472ee9c9044bc1974b45914626",
     "source_report_id": "cc-claim-governance-capsule",
     "source_report_schema": "cc.report.v0.3.1",
     "subject_ref": "cc.report.v0.3.1:cc-claim-governance-capsule"
@@ -322,7 +322,7 @@
         "reason": "Canonical report receipt binds the report bytes and named evidence hashes.",
         "role": "receipt_integrity",
         "schema": "cc.report.receipt.v0.3.1",
-        "sha256": "9742e11a31f35697d6170b4ea228a0371b60fd708b57606a01ac91b5385cdad2",
+        "sha256": "ec2b513c0a24d9872e133ffb5128f4496ed9c2472ee9c9044bc1974b45914626",
         "status": null,
         "subject_ref": "cc.report.v0.3.1:cc-claim-governance-capsule"
       }
@@ -331,7 +331,7 @@
     "scenario_refs": [
       {
         "artifact_id": "evidence:extremal_scenario:0005:extremal_lower.json",
-        "bytes": 4559,
+        "bytes": 4600,
         "created_at": null,
         "evaluated_at": null,
         "metadata": {},
@@ -339,13 +339,13 @@
         "reason": "Evidence artifact hash and byte count verified.",
         "role": "extremal_scenario",
         "schema": null,
-        "sha256": "bb9e9cf4e1aec1aef6e670c06e10bad89cb96ccdb7222d1ec3919e79b3c7a120",
+        "sha256": "4848a4e54940287b7f846f0f1e43a83ab645f8ca784e5d70ebc11287707d3b93",
         "status": "present",
         "subject_ref": "cc.report.v0.3.1:cc-claim-governance-capsule"
       },
       {
         "artifact_id": "evidence:extremal_scenario:0006:extremal_upper.json",
-        "bytes": 4557,
+        "bytes": 4599,
         "created_at": null,
         "evaluated_at": null,
         "metadata": {},
@@ -353,7 +353,7 @@
         "reason": "Evidence artifact hash and byte count verified.",
         "role": "extremal_scenario",
         "schema": null,
-        "sha256": "f2aaf4d8b700069449f3364068fc024f28f718173aa9f9312137b29788541925",
+        "sha256": "4c33b82224bf48396817e7679695d949b862a5d0eb82b879800d449d0ae7da07",
         "status": "present",
         "subject_ref": "cc.report.v0.3.1:cc-claim-governance-capsule"
       }

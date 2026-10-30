@@ -1,4 +1,4 @@
-"""Sharp Frechet-class bounds for finite binary guardrail events.
+"""Frechet-class bounds for finite binary guardrail events.
 
 The module works on the finite sample space ``Omega = {0, 1}^n``.  A joint
 law is a probability vector ``x`` over the ``2**n`` atoms.  Marginal
@@ -64,7 +64,12 @@ from typing import Literal, TypeAlias, cast
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from scipy.optimize import linprog  # type: ignore[import-untyped]
+
+from cc.kernel._numerics import (
+    ComputationUnresolvedError,
+    solve_atom_lp,
+    validate_tolerance,
+)
 
 FloatArray: TypeAlias = NDArray[np.float64]
 IntArray: TypeAlias = NDArray[np.int_]
@@ -85,6 +90,7 @@ CanonicalDependenceKind: TypeAlias = Literal["joint_probability", "rank_or_phi"]
 _TOL = 1.0e-10
 
 __all__ = [
+    "ComputationUnresolvedError",
     "DependenceKind",
     "EventKind",
     "FrechetBoundResult",
@@ -131,7 +137,12 @@ class PairwiseJointConstraint:
 
 @dataclass(frozen=True)
 class FrechetBoundResult:
-    """Sharp lower and upper event-probability bounds.
+    """Lower and upper event-probability bounds.
+
+    Without side information these are the classical closed-form bounds. On the
+    LP path each endpoint is exactly the event probability of its returned
+    distribution, a validated witness. Optimality is HiGHS' claim and sharpness
+    is not certified.
 
     ``lower_distribution`` and ``upper_distribution`` are returned only when
     requested by ``frechet_bounds(..., return_distributions=True)`` or when the
@@ -155,7 +166,11 @@ class FrechetBoundResult:
 
 
 class FrechetClassInfeasibleError(ValueError):
-    """Raised when the supplied marginals and side constraints are inconsistent."""
+    """Raised when every LP attempt reports the supplied constraints inconsistent.
+
+    This is solver-reported infeasibility, not an exact certificate that no
+    joint law exists.
+    """
 
 
 def atom_matrix(n_events: int) -> IntArray:
@@ -200,13 +215,17 @@ def frechet_bounds(
     return_distributions: bool = False,
     feasibility_tol: float = _TOL,
 ) -> FrechetBoundResult:
-    """Compute sharp Frechet bounds for an n-way binary event.
+    """Compute Frechet bounds for an n-way binary event.
 
     With no pairwise side information, the function returns the classical
-    closed-form n-way bounds.  With side information, it solves the exact
-    finite Bernoulli linear program over ``2**n`` atoms.
+    closed-form n-way bounds.  With side information, it approximates the
+    finite Bernoulli linear program over ``2**n`` atoms numerically.  The LP path raises
+    ``FrechetClassInfeasibleError`` only when every solver attempt reports
+    infeasibility, and ``ComputationUnresolvedError`` when no attempt yields a
+    validated probability witness.
     """
 
+    validate_tolerance(feasibility_tol)
     p = _as_probability_vector(marginals)
     event_kind = _canonical_event(event)
     raw_pairwise = tuple(pairwise or ())
@@ -241,13 +260,16 @@ def frechet_bounds(
         feasibility_tol=feasibility_tol,
     )
 
-    lower_value = _clip01(lower_value)
-    upper_value = _clip01(upper_value)
+    # Each endpoint is its witness's value; nothing moves it afterwards.
     if upper_value + feasibility_tol < lower_value:
-        raise FrechetClassInfeasibleError(
-            f"Numerical LP returned an empty interval [{lower_value}, {upper_value}]."
+        # Both endpoints have validated witnesses, so the class is nonempty;
+        # reversed optima are a numerical inconsistency.
+        raise ComputationUnresolvedError(
+            f"Validated LP witnesses give reversed endpoints [{lower_value}, {upper_value}]."
         )
-    lower_value, upper_value = _snap_interval(lower_value, upper_value, feasibility_tol)
+    if upper_value < lower_value:
+        lower_value, upper_value = upper_value, lower_value
+        lower_dist, upper_dist = upper_dist, lower_dist
 
     return FrechetBoundResult(
         lower=lower_value,
@@ -595,44 +617,16 @@ def _solve_event_lp(
     maximize: bool,
     feasibility_tol: float,
 ) -> tuple[float, FloatArray]:
-    c = -objective if maximize else objective
-    result = linprog(
-        c,
-        A_eq=a_eq,
-        b_eq=b_eq,
-        bounds=[(0.0, 1.0)] * objective.size,
-        method="highs",
+    solved = solve_atom_lp(
+        objective,
+        a_eq,
+        b_eq,
+        None,
+        None,
+        maximize=maximize,
+        tol=feasibility_tol,
+        infeasible_error=lambda reason: FrechetClassInfeasibleError(
+            f"No joint distribution satisfies the supplied Frechet-class constraints: {reason}"
+        ),
     )
-    if not result.success or result.x is None:
-        message = result.message if result.message else "linear program failed"
-        raise FrechetClassInfeasibleError(
-            f"No joint distribution satisfies the supplied Frechet-class constraints: {message}"
-        )
-    distribution = _clean_distribution(cast(FloatArray, result.x), feasibility_tol)
-    residual = np.max(np.abs(a_eq @ distribution - b_eq))
-    if residual > max(1.0e-7, 100.0 * feasibility_tol):
-        raise FrechetClassInfeasibleError(
-            f"LP solution violates equality constraints by {residual:.3e}."
-        )
-    value = float(objective @ distribution)
-    return value, distribution
-
-
-def _clean_distribution(distribution: FloatArray, tol: float) -> FloatArray:
-    cleaned = np.asarray(distribution, dtype=float).copy()
-    cleaned[np.abs(cleaned) <= tol] = 0.0
-    if np.any(cleaned < -tol):
-        raise FrechetClassInfeasibleError("LP returned negative atom probabilities.")
-    cleaned = np.clip(cleaned, 0.0, 1.0)
-    total = float(np.sum(cleaned))
-    if total <= tol:
-        raise FrechetClassInfeasibleError("LP returned a zero-mass distribution.")
-    normalized = (cleaned / total).astype(np.float64)
-    return cast(FloatArray, normalized)
-
-
-def _snap_interval(lower: float, upper: float, tol: float) -> tuple[float, float]:
-    if abs(lower - upper) <= tol:
-        midpoint = 0.5 * (lower + upper)
-        return midpoint, midpoint
-    return lower, upper
+    return solved.value, solved.solution.copy()

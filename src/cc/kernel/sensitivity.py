@@ -4,7 +4,9 @@ For named binary guardrail events ``G_0, ..., G_{K-1}``, the latent joint law is
 a probability vector over the atom space ``Omega = {0, 1}**K``.  Any linear
 query ``c.T @ p`` has sharp identified bounds from two linear programs over the
 atom simplex, restricted by the declared linear equality and inequality
-assumptions.
+assumptions. This module approximates those bounds in floating point. Each
+returned endpoint is attained by a validated witness law, but its optimality and
+sharpness are not certified (``docs/theory/numerical_contract.md``).
 
 This module deliberately reuses the atom ordering from
 ``cc.kernel.frechet_classes.atom_matrix``: little-endian atoms
@@ -17,14 +19,18 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Any, Literal, TypeAlias, cast
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from scipy.optimize import linprog  # type: ignore[import-untyped]
 
+from cc.kernel._numerics import (
+    ComputationUnresolvedError,
+    solve_atom_lp,
+    validate_tolerance,
+)
 from cc.kernel.frechet_classes import FrechetClassInfeasibleError, atom_matrix
 
 FloatArray: TypeAlias = NDArray[np.float64]
@@ -38,6 +44,7 @@ DEFAULT_TOL = 1.0e-9
 
 __all__ = [
     "AssumptionSet",
+    "ComputationUnresolvedError",
     "IdentificationInfeasibleError",
     "IdentificationResult",
     "LinearConstraint",
@@ -47,7 +54,11 @@ __all__ = [
 
 
 class IdentificationInfeasibleError(FrechetClassInfeasibleError):
-    """Raised when declared atom-space assumptions admit no joint law."""
+    """Raised when every LP attempt reports that the assumptions admit no joint law.
+
+    This is solver-reported infeasibility, not an exact certificate that the
+    declared polytope is empty.
+    """
 
 
 PartialIdentificationInfeasibleError = IdentificationInfeasibleError
@@ -55,18 +66,37 @@ PartialIdentificationInfeasibleError = IdentificationInfeasibleError
 
 @dataclass(frozen=True)
 class LinearQuery:
-    """A linear functional over the atom probability vector."""
+    """A linear functional over the atom probability vector.
+
+    ``guardrails`` is the label order that gives the atom coefficients their
+    meaning. Factories record it, and the query is refused against assumptions
+    in any other order. ``None`` marks a basis-unverified vector built from raw
+    coefficients: its meaning rests on the caller alone.
+    """
 
     name: str
     coefficients: FloatArray
     description: str | None = None
+    guardrails: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
         _validate_name("query name", self.name)
+        label = f"query {self.name!r} coefficients"
+        object.__setattr__(self, "coefficients", _as_float_vector(self.coefficients, label=label))
         object.__setattr__(
+            self, "guardrails", _atom_basis(self.guardrails, self.coefficients, label)
+        )
+
+    def in_basis(self, guardrails: Sequence[str]) -> LinearQuery:
+        """Return this query re-indexed exactly for another order of its labels."""
+
+        target = _guardrails_tuple(guardrails)
+        return replace(
             self,
-            "coefficients",
-            _as_float_vector(self.coefficients, label=f"query {self.name!r} coefficients"),
+            coefficients=_rebase(
+                self.coefficients, self.guardrails, target, f"query {self.name!r}"
+            ),
+            guardrails=target,
         )
 
     @classmethod
@@ -86,7 +116,12 @@ class LinearQuery:
             expected_length=n_atoms,
             label=f"query {name!r} coefficients",
         )
-        return cls(name=name, coefficients=coeffs, description=description)
+        return cls(
+            name=name,
+            coefficients=coeffs,
+            description=description,
+            guardrails=_guardrails_tuple(guardrails),
+        )
 
     @classmethod
     def marginal(
@@ -102,7 +137,12 @@ class LinearQuery:
         guardrail_names = _guardrails_tuple(guardrails)
         coeffs = event_mask(guardrail_names, guardrail).astype(float)
         query_name = name if name is not None else f"P({guardrail})"
-        return cls(name=query_name, coefficients=coeffs, description=description)
+        return cls(
+            name=query_name,
+            coefficients=coeffs,
+            description=description,
+            guardrails=guardrail_names,
+        )
 
     @classmethod
     def joint(
@@ -141,7 +181,12 @@ class LinearQuery:
         indices = [_guardrail_index(guardrail_names, event) for event in event_names]
         coeffs = np.all(states[:, indices] == 1, axis=1).astype(float)
         query_name = name if name is not None else f"P({' and '.join(event_names)})"
-        return cls(name=query_name, coefficients=coeffs, description=description)
+        return cls(
+            name=query_name,
+            coefficients=coeffs,
+            description=description,
+            guardrails=guardrail_names,
+        )
 
     @classmethod
     def union(
@@ -160,7 +205,12 @@ class LinearQuery:
         indices = [_guardrail_index(guardrail_names, event) for event in event_names]
         coeffs = np.any(states[:, indices] == 1, axis=1).astype(float)
         query_name = name if name is not None else f"P({' or '.join(event_names)})"
-        return cls(name=query_name, coefficients=coeffs, description=description)
+        return cls(
+            name=query_name,
+            coefficients=coeffs,
+            description=description,
+            guardrails=guardrail_names,
+        )
 
     @classmethod
     def from_predicate(
@@ -174,7 +224,12 @@ class LinearQuery:
         """Return an event-probability query from an arbitrary atom predicate."""
 
         coeffs = atom_predicate_mask(guardrails, predicate).astype(float)
-        return cls(name=name, coefficients=coeffs, description=description)
+        return cls(
+            name=name,
+            coefficients=coeffs,
+            description=description,
+            guardrails=_guardrails_tuple(guardrails),
+        )
 
 
 @dataclass(frozen=True)
@@ -186,6 +241,7 @@ class LinearConstraint:
     sense: ConstraintSense
     rhs: float
     description: str | None = None
+    guardrails: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
         _validate_name("constraint name", self.name)
@@ -194,15 +250,23 @@ class LinearConstraint:
         rhs = float(self.rhs)
         if not np.isfinite(rhs):
             raise ValueError(f"constraint {self.name!r} rhs must be finite.")
-        object.__setattr__(
-            self,
-            "coefficients",
-            _as_float_vector(
-                self.coefficients,
-                label=f"constraint {self.name!r} coefficients",
-            ),
-        )
+        label = f"constraint {self.name!r} coefficients"
+        object.__setattr__(self, "coefficients", _as_float_vector(self.coefficients, label=label))
         object.__setattr__(self, "rhs", rhs)
+        object.__setattr__(
+            self, "guardrails", _atom_basis(self.guardrails, self.coefficients, label)
+        )
+
+    def in_basis(self, guardrails: Sequence[str]) -> LinearConstraint:
+        """Return this constraint re-indexed exactly for another order of its labels."""
+
+        target = _guardrails_tuple(guardrails)
+        label = f"constraint {self.name!r}"
+        return replace(
+            self,
+            coefficients=_rebase(self.coefficients, self.guardrails, target, label),
+            guardrails=target,
+        )
 
     @classmethod
     def from_coefficients(
@@ -229,6 +293,7 @@ class LinearConstraint:
             sense=sense,
             rhs=rhs,
             description=description,
+            guardrails=_guardrails_tuple(guardrails),
         )
 
     @classmethod
@@ -310,6 +375,7 @@ class AssumptionSet:
         for constraint in checked_constraints:
             if not isinstance(constraint, LinearConstraint):
                 raise TypeError("constraints must contain LinearConstraint instances.")
+            _require_basis("constraint", constraint.name, constraint.guardrails, guardrail_names)
             _validate_vector_length(
                 constraint.coefficients,
                 n_atoms,
@@ -335,6 +401,7 @@ class AssumptionSet:
         """Return a new assumption set with one additional constraint."""
 
         expected_length = 1 << len(self.guardrails)
+        _require_basis("constraint", constraint.name, constraint.guardrails, self.guardrails)
         _validate_vector_length(
             constraint.coefficients,
             expected_length,
@@ -502,14 +569,21 @@ class AssumptionSet:
         *,
         feasibility_tol: float = DEFAULT_TOL,
     ) -> IdentificationResult:
-        """Return sharp identified bounds for ``query`` under these assumptions."""
+        """Return numerical identified bounds for ``query``; see :func:`identified_region`."""
 
         return identified_region(query, self, feasibility_tol=feasibility_tol)
 
 
 @dataclass(frozen=True)
 class IdentificationResult:
-    """Sharp lower and upper LP bounds for a linear atom query."""
+    """Numerical LP bounds for a linear atom query, each attained by its witness.
+
+    ``lower_bound`` and ``upper_bound`` are exactly ``coefficients @ witness`` for
+    their witness laws. Each witness has atoms in ``[0, 1]`` and satisfies the
+    declared rows to the residual tolerance. Optimality is HiGHS' claim, and
+    sharpness is not certified. ``solver_status`` and the ``*_objective_status``
+    fields are HiGHS status labels.
+    """
 
     query_name: str
     lower_bound: float
@@ -629,10 +703,15 @@ def identified_region(
     *,
     feasibility_tol: float = DEFAULT_TOL,
 ) -> IdentificationResult:
-    """Solve the two atom LPs defining the sharp identified query interval."""
+    """Approximate the sharp identified query interval with two atom LPs.
 
-    if feasibility_tol <= 0.0 or not np.isfinite(feasibility_tol):
-        raise ValueError("feasibility_tol must be a positive finite number.")
+    Raises ``IdentificationInfeasibleError`` only when every solver attempt
+    reports infeasibility, and ``ComputationUnresolvedError`` when no attempt
+    yields a validated probability witness for an endpoint.
+    """
+
+    validate_tolerance(feasibility_tol)
+    _require_basis("query", query.name, query.guardrails, assumptions.guardrails)
     n_atoms = 1 << len(assumptions.guardrails)
     _validate_vector_length(
         query.coefficients,
@@ -660,21 +739,20 @@ def identified_region(
         feasibility_tol=feasibility_tol,
     )
 
-    lower_value = _snap_to_objective_range(
-        lower.value,
-        query.coefficients,
-        feasibility_tol,
-    )
-    upper_value = _snap_to_objective_range(
-        upper.value,
-        query.coefficients,
-        feasibility_tol,
-    )
+    # Each endpoint is its witness's value; nothing moves it afterwards.
+    lower_value = lower.value
+    upper_value = upper.value
     if upper_value + feasibility_tol < lower_value:
-        raise IdentificationInfeasibleError(
-            f"Numerical LP returned an empty interval [{lower_value}, {upper_value}]."
+        # Both endpoints have validated witnesses, so the declarations are
+        # feasible; reversed optima are a numerical inconsistency.
+        raise ComputationUnresolvedError(
+            f"Validated LP witnesses give reversed endpoints [{lower_value}, {upper_value}]."
         )
-    lower_value, upper_value = _snap_interval(lower_value, upper_value, feasibility_tol)
+    if upper_value < lower_value:
+        # Preserve both attained values and their witnesses when roundoff
+        # reverses a mathematically degenerate interval. Never invent a midpoint.
+        lower_value, upper_value = upper_value, lower_value
+        lower, upper = upper, lower
     active_lower = _active_constraint_names(assumptions, lower.solution, feasibility_tol)
     active_upper = _active_constraint_names(assumptions, upper.solution, feasibility_tol)
 
@@ -724,8 +802,25 @@ def _constraint_matrices(
     ub_rows: list[FloatArray] = []
     ub_rhs: list[float] = []
 
+    bounds = {
+        (tuple(constraint.coefficients), constraint.rhs, constraint.sense)
+        for constraint in assumptions.constraints
+        if constraint.sense != "=="
+    }
+    paired: set[tuple[tuple[float, ...], float]] = set()
     for constraint in assumptions.constraints:
         coeffs = constraint.coefficients
+        key = (tuple(coeffs), constraint.rhs)
+        opposite = ">=" if constraint.sense == "<=" else "<="
+        if constraint.sense != "==" and (*key, opposite) in bounds:
+            # Two exactly matching declared bounds are an equality. Encoding
+            # them as such avoids redundant, badly scaled slack variables.
+            # The declarations, active-constraint names, and hash stay intact.
+            if key not in paired:
+                eq_rows.append(coeffs)
+                eq_rhs.append(constraint.rhs)
+                paired.add(key)
+            continue
         if constraint.sense == "==":
             eq_rows.append(coeffs)
             eq_rhs.append(constraint.rhs)
@@ -758,112 +853,25 @@ def _solve_query_lp(
     maximize: bool,
     feasibility_tol: float,
 ) -> _SolvedObjective:
-    c = -objective if maximize else objective
-    result = linprog(
-        c,
-        A_ub=a_ub,
-        b_ub=b_ub,
-        A_eq=a_eq,
-        b_eq=b_eq,
-        bounds=[(0.0, 1.0)] * objective.size,
-        method="highs",
-        options={
-            "dual_feasibility_tolerance": feasibility_tol,
-            "primal_feasibility_tolerance": feasibility_tol,
-        },
-    )
-    if not result.success or result.x is None:
-        message = str(result.message) if result.message else "linear program failed"
-        raise IdentificationInfeasibleError(
+    solved = solve_atom_lp(
+        objective,
+        a_eq,
+        b_eq,
+        a_ub,
+        b_ub,
+        maximize=maximize,
+        tol=feasibility_tol,
+        infeasible_error=lambda reason: IdentificationInfeasibleError(
             "No atom distribution satisfies the supplied partial-identification "
-            f"assumptions: {message}"
-        )
-
-    raw_solution = np.asarray(cast(FloatArray, result.x), dtype=float)
-    _validate_lp_solution(
-        raw_solution,
-        a_eq,
-        b_eq,
-        a_ub,
-        b_ub,
-        feasibility_tol,
-        label="raw LP solution",
+            f"assumptions: {reason}"
+        ),
     )
-    solution = _clean_solution(raw_solution, feasibility_tol)
-    _validate_lp_solution(
-        solution,
-        a_eq,
-        b_eq,
-        a_ub,
-        b_ub,
-        feasibility_tol,
-        label="cleaned LP solution",
-    )
-    value = float(objective @ solution)
     return _SolvedObjective(
-        value=value,
-        solution=solution,
-        status=_status_label(int(result.status)),
-        message=str(result.message),
+        value=solved.value,
+        solution=solved.solution,
+        status=_status_label(solved.status),
+        message=solved.message,
     )
-
-
-def _clean_solution(solution: FloatArray, tol: float) -> FloatArray:
-    effective_tol = _effective_validation_tol(tol)
-    cleaned = np.asarray(solution, dtype=float).copy()
-    cleaned[(cleaned < 0.0) & (cleaned >= -effective_tol)] = 0.0
-    cleaned[(cleaned > 1.0) & (cleaned <= 1.0 + effective_tol)] = 1.0
-    if np.any(cleaned < -effective_tol):
-        raise IdentificationInfeasibleError("LP returned negative atom probabilities.")
-    if np.any(cleaned > 1.0 + effective_tol):
-        raise IdentificationInfeasibleError("LP returned atom probabilities above 1.")
-    total = float(np.sum(cleaned))
-    correction = 1.0 - total
-    if 0.0 < abs(correction) <= effective_tol:
-        pivot = int(np.argmax(cleaned))
-        cleaned[pivot] = cleaned[pivot] + correction
-    cleaned = cleaned.astype(np.float64, copy=False)
-    cleaned.setflags(write=False)
-    return cast(FloatArray, cleaned)
-
-
-def _validate_lp_solution(
-    solution: FloatArray,
-    a_eq: FloatArray,
-    b_eq: FloatArray,
-    a_ub: FloatArray | None,
-    b_ub: FloatArray | None,
-    tol: float,
-    *,
-    label: str,
-) -> None:
-    effective_tol = _effective_validation_tol(tol)
-    if solution.ndim != 1:
-        raise IdentificationInfeasibleError(f"{label} is not a probability vector.")
-    if not np.all(np.isfinite(solution)):
-        raise IdentificationInfeasibleError(f"{label} contains non-finite atom probabilities.")
-    if np.any(solution < -effective_tol):
-        raise IdentificationInfeasibleError(f"{label} has negative atom mass.")
-    if np.any(solution > 1.0 + effective_tol):
-        raise IdentificationInfeasibleError(f"{label} has atom mass above 1.")
-    total = float(np.sum(solution))
-    if abs(total - 1.0) > effective_tol:
-        raise IdentificationInfeasibleError(f"{label} atom probabilities sum to {total}, not 1.")
-    eq_residual = float(np.max(np.abs(a_eq @ solution - b_eq)))
-    if eq_residual > effective_tol:
-        raise IdentificationInfeasibleError(
-            f"{label} violates equality constraints by {eq_residual:.3e}."
-        )
-    if a_ub is not None and b_ub is not None:
-        ub_residual = float(np.max(a_ub @ solution - b_ub))
-        if ub_residual > effective_tol:
-            raise IdentificationInfeasibleError(
-                f"{label} violates inequality constraints by {ub_residual:.3e}."
-            )
-
-
-def _effective_validation_tol(tol: float) -> float:
-    return float(tol + 100.0 * np.finfo(np.float64).eps)
 
 
 def _active_constraint_names(
@@ -947,6 +955,44 @@ def _guardrail_index(guardrails: Sequence[str], guardrail: str) -> int:
         raise ValueError(f"unknown guardrail {guardrail!r}.") from exc
 
 
+def _atom_basis(
+    basis: Sequence[str] | None, coefficients: FloatArray, label: str
+) -> tuple[str, ...] | None:
+    if basis is None:
+        return None
+    names = _guardrails_tuple(basis)
+    _validate_vector_length(coefficients, 1 << len(names), label=label)
+    return names
+
+
+def _require_basis(
+    kind: str, name: str, basis: tuple[str, ...] | None, guardrails: tuple[str, ...]
+) -> None:
+    # Atom coefficients mean nothing without the label order that indexes them;
+    # two orders of the same labels have equal-length, differently meaning vectors.
+    if basis is not None and basis != guardrails:
+        raise ValueError(
+            f"{kind} {name!r} is indexed by guardrails {basis} but is used with "
+            f"{guardrails}; call .in_basis({guardrails!r}) to re-index it explicitly."
+        )
+
+
+def _rebase(
+    coefficients: FloatArray,
+    source: tuple[str, ...] | None,
+    target: tuple[str, ...],
+    label: str,
+) -> FloatArray:
+    if source is None:
+        raise ValueError(f"{label} has no recorded guardrail basis to re-index from.")
+    if sorted(source) != sorted(target):
+        raise ValueError(f"{label} labels {source} are not a reordering of {target}.")
+    states = atom_matrix(len(target))
+    positions = [target.index(name) for name in source]
+    source_atoms = states[:, positions] @ (1 << np.arange(len(source)))
+    return _as_float_vector(coefficients[source_atoms], label=label)
+
+
 def _n_atoms_for_guardrails(guardrails: Sequence[str]) -> int:
     return 1 << len(_guardrails_tuple(guardrails))
 
@@ -987,15 +1033,10 @@ def _validate_interval(label: str, lower: float, upper: float) -> tuple[float, f
     hi = float(upper)
     if not np.isfinite(lo) or not np.isfinite(hi):
         raise ValueError(f"{label} endpoints must be finite.")
-    if lo < -DEFAULT_TOL or hi > 1.0 + DEFAULT_TOL:
+    if lo < 0.0 or hi > 1.0:
         raise ValueError(f"{label} endpoints must lie in [0, 1].")
-    lo = float(np.clip(lo, 0.0, 1.0))
-    hi = float(np.clip(hi, 0.0, 1.0))
-    if lo > hi + DEFAULT_TOL:
+    if lo > hi:
         raise ValueError(f"{label} must satisfy lower <= upper.")
-    if abs(lo - hi) <= DEFAULT_TOL:
-        midpoint = 0.5 * (lo + hi)
-        return midpoint, midpoint
     return lo, hi
 
 
@@ -1024,27 +1065,9 @@ def _canonical_float(value: Any) -> str:
     number = float(value)
     if not np.isfinite(number):
         raise ValueError("canonical numeric values must be finite.")
-    if abs(number) <= DEFAULT_TOL:
+    if number == 0.0:
         number = 0.0
     return format(number, ".17g")
-
-
-def _snap_to_objective_range(value: float, coefficients: FloatArray, tol: float) -> float:
-    lower = float(np.min(coefficients))
-    upper = float(np.max(coefficients))
-    slack = max(1.0e-8, 100.0 * tol)
-    if value < lower and lower - value <= slack:
-        return lower
-    if value > upper and value - upper <= slack:
-        return upper
-    return float(value)
-
-
-def _snap_interval(lower: float, upper: float, tol: float) -> tuple[float, float]:
-    if abs(lower - upper) <= tol:
-        midpoint = 0.5 * (lower + upper)
-        return midpoint, midpoint
-    return lower, upper
 
 
 def _status_label(status: int) -> str:

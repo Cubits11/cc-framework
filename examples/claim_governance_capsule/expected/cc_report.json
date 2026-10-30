@@ -70,16 +70,16 @@
         "sha256": "7f02283703138c68f8b9b8b0f95424087287b51ee5008eb6ab2a92e730801ba4"
       },
       {
-        "bytes": 4559,
+        "bytes": 4600,
         "path": "extremal_lower.json",
         "role": "extremal_scenario",
-        "sha256": "bb9e9cf4e1aec1aef6e670c06e10bad89cb96ccdb7222d1ec3919e79b3c7a120"
+        "sha256": "4848a4e54940287b7f846f0f1e43a83ab645f8ca784e5d70ebc11287707d3b93"
       },
       {
-        "bytes": 4557,
+        "bytes": 4599,
         "path": "extremal_upper.json",
         "role": "extremal_scenario",
-        "sha256": "f2aaf4d8b700069449f3364068fc024f28f718173aa9f9312137b29788541925"
+        "sha256": "4c33b82224bf48396817e7679695d949b862a5d0eb82b879800d449d0ae7da07"
       }
     ],
     "audit_log": {
@@ -111,7 +111,7 @@
     }
   },
   "receipt": {
-    "canonical_hash": "9742e11a31f35697d6170b4ea228a0371b60fd708b57606a01ac91b5385cdad2",
+    "canonical_hash": "ec2b513c0a24d9872e133ffb5128f4496ed9c2472ee9c9044bc1974b45914626",
     "canonicalization_method": "cc.canonical.v2/RFC8785; receipt.canonical_hash excluded",
     "hash_algorithm": "sha256",
     "previous_hash": null
